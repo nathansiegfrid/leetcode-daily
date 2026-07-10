@@ -1,5 +1,9 @@
+// https://leetcode.com/problems/fizz-buzz/description/
+
 pub struct Solution;
 
+// Time: O(n)
+// Space: O(n)
 impl Solution {
     pub fn fizz_buzz(n: i32) -> Vec<String> {
         // Changing Vec::new to Vec::with_capacity decreased memory usage from 2.8MB to 2.6MB.
@@ -23,26 +27,17 @@ impl Solution {
 mod tests {
     use super::*;
 
+    // to_string is not needed here because &str and String
+    // implement PartialEq for each other.
+
     #[test]
     fn test_1() {
-        assert_eq!(
-            Solution::fizz_buzz(3),
-            vec!["1".to_string(), "2".to_string(), "Fizz".to_string()]
-        );
+        assert_eq!(Solution::fizz_buzz(3), vec!["1", "2", "Fizz"]);
     }
 
     #[test]
     fn test_2() {
-        assert_eq!(
-            Solution::fizz_buzz(5),
-            vec![
-                "1".to_string(),
-                "2".to_string(),
-                "Fizz".to_string(),
-                "4".to_string(),
-                "Buzz".to_string()
-            ]
-        );
+        assert_eq!(Solution::fizz_buzz(5), vec!["1", "2", "Fizz", "4", "Buzz"]);
     }
 
     #[test]
@@ -50,21 +45,8 @@ mod tests {
         assert_eq!(
             Solution::fizz_buzz(15),
             vec![
-                "1".to_string(),
-                "2".to_string(),
-                "Fizz".to_string(),
-                "4".to_string(),
-                "Buzz".to_string(),
-                "Fizz".to_string(),
-                "7".to_string(),
-                "8".to_string(),
-                "Fizz".to_string(),
-                "Buzz".to_string(),
-                "11".to_string(),
-                "Fizz".to_string(),
-                "13".to_string(),
-                "14".to_string(),
-                "FizzBuzz".to_string()
+                "1", "2", "Fizz", "4", "Buzz", "Fizz", "7", "8", "Fizz", "Buzz", "11", "Fizz",
+                "13", "14", "FizzBuzz"
             ]
         );
     }
