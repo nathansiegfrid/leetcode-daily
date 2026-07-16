@@ -3,12 +3,13 @@
 pub struct Solution;
 
 impl Solution {
-    // O(n)
+    // O(n) time and space
     pub fn kids_with_candies(candies: Vec<i32>, extra_candies: i32) -> Vec<bool> {
+        // O(n) space
         let mut result = Vec::with_capacity(candies.len());
-        let check = candies.iter().max().unwrap() - extra_candies; // O(n)
 
-        // O(n)
+        // O(n) time
+        let check = candies.iter().max().unwrap() - extra_candies;
         for i in 0..candies.len() {
             if candies[i] >= check {
                 result.push(true);

@@ -3,26 +3,29 @@
 pub struct Solution;
 
 impl Solution {
-    // O(n^2)
+    // O(n*(sqrt(n)+log(n))) =~ O(n^1.5) time
+    // O(n) space
     pub fn gcd_of_strings(str1: String, str2: String) -> String {
+        // O(n*log(n)) time
+        // O(sqrt(n)) space
         let str1_len_divisors = Solution::find_divisors(str1.len());
         let str2_len_divisors = Solution::find_divisors(str2.len());
 
+        // O(sqrt(n)^2) = O(n) time
+        // O(sqrt(n)) space
         let mut common_len_divisors = Vec::new();
-
-        // O(n^2)
         for i in str1_len_divisors {
             if str2_len_divisors.contains(&i) {
                 common_len_divisors.push(i);
             }
         }
 
-        // O(n)
+        // O(n) time and space
         let mut combined_str = str1.clone();
         combined_str.push_str(&str2);
-        let combined_str_len = combined_str.len();
 
-        // O(n^2)
+        // O(n*sqrt(n)) = O(n^1.5) time
+        // O(n) space
         // Loop starting from the largest common divisor.
         while let Some(i) = common_len_divisors.pop() {
             let str1_substr = &str1[..i];
@@ -30,9 +33,10 @@ impl Solution {
 
             // If both substring isn't equal, we can skip.
             if str1_substr == str2_substr {
+                // O(n) time and space
                 // Multiply substring so it matches the original string length.
                 // Compare if both are equal.
-                if str1_substr.repeat(combined_str_len / i) == combined_str {
+                if str1_substr.repeat(combined_str.len() / i) == combined_str {
                     return str1_substr.into();
                 }
             }
@@ -41,14 +45,16 @@ impl Solution {
         "".into()
     }
 
-    // O(n*log(n))
+    // O(n*log(n)) time
+    // O(sqrt(n)) space
     fn find_divisors(n: usize) -> Vec<usize> {
-        let mut result = Vec::with_capacity(n / 2);
+        // O(sqrt(n)) space
+        let mut result = Vec::with_capacity((n as f64).sqrt() as usize);
 
         result.push(1);
         result.push(n);
 
-        // O(n)
+        // O(sqrt(n)) time
         for i in 2..n {
             let divided = n / i;
 
@@ -66,7 +72,7 @@ impl Solution {
             }
         }
 
-        result.sort(); // O(n*log(n)) worst-case
+        result.sort(); // O(n*log(n)) time worst-case
         result
     }
 }

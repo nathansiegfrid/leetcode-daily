@@ -2,8 +2,8 @@
 
 pub struct Solution;
 
-// Time: O(m+n)
-// Space: O(m+n)
+// O(m+n) time
+// O(m+n) space
 impl Solution {
     pub fn merge_alternately(word1: String, word2: String) -> String {
         let word1_len = word1.len();
@@ -11,8 +11,10 @@ impl Solution {
         let mut word1_chars = word1.chars();
         let mut word2_chars = word2.chars();
 
+        // O(m+n) space
         let mut result = String::with_capacity(word1_len + word2_len);
 
+        // O(2*min(m,n)) time
         // Iterating based on max length produces useless IF checks on empty iterators.
         // Instead, we iterate the min length then add the remaning chars.
         for _ in 0..word1_len.min(word2_len) {
@@ -23,6 +25,7 @@ impl Solution {
                 result.push(ch);
             }
         }
+        // O(|m-n| time
         result.extend(word1_chars);
         result.extend(word2_chars);
 
