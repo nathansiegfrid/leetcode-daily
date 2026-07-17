@@ -1,3 +1,4 @@
+pub mod p0345_reverse_vowels_of_a_string;
 pub mod p0412_fizz_buzz;
 pub mod p0605_can_place_flowers;
 pub mod p1071_greatest_common_divisor_of_strings;
